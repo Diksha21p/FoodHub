@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusEats | Premium Student Dining</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container flex-row">
+      <div class="logo">🍽️ <span>CampusEats</span></div>
+      <div class="nav-actions">
+        <span id="userGreeting"></span>
+        <button id="authBtn" class="btn-outline">Login</button>
+        <button id="cartToggle" class="btn-cart">🛒 <span id="cartCount">0</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <div class="hero-text">
+        <h1>Smart Food for <span class="text-highlight">Smart Students.</span></h1>
+        <p>Verified healthy meals. 20-minute delivery. Zero hidden fees.</p>
+      </div>
+      <div id="aiRec" class="ai-banner">
+        <small>AI RECOMMENDATION</small>
+        <h4 id="aiMealName">Loading...</h4>
+      </div>
+    </header>
+
+    <section class="filter-bar">
+      <div class="search-box">
+        <input type="text" id="menuSearch" placeholder="Search for meals (e.g. Oats, Thali)...">
+      </div>
+      <div class="health-filter">
+        <label>Health Score <span>≥ <b id="healthVal">5</b></span></label>
+        <input type="range" id="healthMeter" min="1" max="10" value="5">
+      </div>
+    </section>
+
+    <div id="menuGrid" class="menu-grid"></div>
+  </main>
+
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button class="close-modal" id="closeAuth">×</button>
+      </div>
+      
+      <div class="auth-tabs">
+        <h3 id="tabLogin" class="active">Login</h3>
+        <h3 id="tabRegister">Sign Up</h3>
+      </div>
+
+      <div id="loginForm" class="auth-form">
+        <div class="input-group">
+          <input type="text" id="loginUser" placeholder="Username">
+        </div>
+        <div class="input-group">
+          <input type="password" id="loginPass" placeholder="Password">
+        </div>
+        <button id="loginSubmit" class="btn-primary">Sign In</button>
+      </div>
+
+      <div id="registerForm" class="auth-form" style="display: none;">
+        <div class="input-group">
+          <input type="text" id="regName" placeholder="Full Name (e.g. Rahul Sharma)">
+        </div>
+        <div class="input-group">
+          <input type="text" id="regUser" placeholder="Choose Username">
+        </div>
+        <div class="input-group">
+          <input type="password" id="regPass" placeholder="Create Password">
+        </div>
+        <label class="checkbox-label">
+          <input type="checkbox" id="regIsStudent">
+          I am a registered student (10% Off)
+        </label>
+        <button id="registerSubmit" class="btn-primary">Create Account</button>
+      </div>
+
+      <p id="authError" class="error"></p>
+    </div>
+  </div>
+
+  <aside id="cartSidebar" class="sidebar">
+    <div class="sidebar-header">
+      <h3>Your Tray</h3>
+      <button id="closeCart">×</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="flex-row"><span>Total:</span><span id="cartTotal" style="font-weight: 800; font-size: 1.2rem;">₹0</span></div>
+      <button id="checkoutBtn" class="btn-primary full-width" style="margin-top: 1rem;">Proceed to Pay</button>
+    </div>
+  </aside>
+    <footer class="footer">
+    <div class="container flex-row">
+      <p>&copy; 2026 CampusEats. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
